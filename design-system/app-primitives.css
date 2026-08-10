@@ -1,0 +1,191 @@
+/* =========================================================================
+   Layer Up — Primitivas de aplicação (EXTENSÃO)
+   =========================================================================
+   ATENÇÃO — ESTE ARQUIVO NÃO FAZ PARTE DE `report_layer.ds`.
+
+   O design system oficial cobre relatórios e decks: slides, capas, cards,
+   listas, rodapé com índice. Ele não define tabela de dados, campo de
+   formulário nem botão — e o console deste desafio precisa dos três.
+
+   Estas classes foram compostas usando EXCLUSIVAMENTE:
+     - as cores de :root do styles.css (nenhuma cor nova)
+     - Montserrat em rótulos e cabeçalhos, Poppins no corpo
+     - o mesmo vocabulário de nomes (.lu-*)
+
+   Colisão evitada: `.lu-num` já existe no DS oficial como índice numerado
+   em gradiente dentro do card. Célula numérica de tabela usa
+   `.lu-cell-num`, para não sobrescrever aquele comportamento.
+   ========================================================================= */
+
+/* ---------- Casca da aplicação ------------------------------------------
+   O console não é um slide: não é full-height, não tem rodapé com índice.
+   Herda o fundo e a atmosfera radial da marca em versão contida.        */
+
+.lu-app{
+  min-height: 100vh;
+  padding: 48px 8vw 80px;
+  background: radial-gradient(120% 90% at 15% -10%, rgba(239,16,126,0.12), transparent 55%),
+              radial-gradient(120% 90% at 100% 110%, rgba(22,113,255,0.12), transparent 55%),
+              var(--bg);
+}
+
+.lu-app__head{ margin-bottom: 28px; }
+
+.lu-app__title{
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: clamp(26px, 3vw, 40px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin: 0 0 8px 0;
+}
+
+/* ---------- Barra de filtros --------------------------------------------- */
+
+.lu-toolbar{
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 26px 0;
+}
+
+.lu-field{ display: flex; flex-direction: column; gap: 8px; }
+
+.lu-label{
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--gray);
+}
+
+.lu-input,
+.lu-select{
+  appearance: none;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--white);
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  padding: 11px 14px;
+  min-width: 200px;
+}
+
+.lu-input::placeholder{ color: var(--gray); }
+
+.lu-input:hover,
+.lu-select:hover{ border-color: rgba(122,162,255,0.30); }
+
+.lu-input:focus-visible,
+.lu-select:focus-visible,
+.lu-btn:focus-visible{
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(22,113,255,0.28);
+}
+
+/* ---------- Botões -------------------------------------------------------- */
+
+.lu-btn{
+  border: 1px solid transparent;
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  padding: 12px 20px;
+}
+
+/* Ação primária: o gradiente da marca. Um por tela, no máximo. */
+.lu-btn--primary{
+  background: var(--grad);
+  color: var(--white);
+}
+
+.lu-btn--ghost{
+  background: transparent;
+  border-color: var(--line);
+  color: var(--gray-light);
+}
+
+.lu-btn--ghost:hover{
+  border-color: rgba(122,162,255,0.30);
+  background: rgba(255,255,255,0.03);
+}
+
+/* ---------- Tabela de dados ----------------------------------------------
+   Mesma superfície e borda do .lu-card, sem a barra de gradiente à
+   esquerda — numa tabela ela competiria com o dado.                     */
+
+.lu-table-wrap{
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  overflow-x: auto;
+}
+
+.lu-table{
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+}
+
+.lu-table thead th{
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--gray);
+  text-align: left;
+  white-space: nowrap;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.lu-table tbody td{
+  color: var(--gray-light);
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.lu-table tbody tr:last-child td{ border-bottom: none; }
+.lu-table tbody tr:hover{ background: rgba(255,255,255,0.03); }
+
+/* Coluna numérica: alinhada à direita, sempre tabular. */
+.lu-cell-num{
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--white);
+}
+
+/* Métrica de destaque da linha (ex.: o score). */
+.lu-cell-num--lead{
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+}
+
+/* ---------- Estado vazio -------------------------------------------------- */
+
+.lu-empty{
+  border: 1px dashed var(--line);
+  border-radius: 16px;
+  padding: 64px 24px;
+  text-align: center;
+  color: var(--gray);
+  font-weight: 300;
+}
+
+/* ---------- Acessibilidade ------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{ animation-duration:.01ms !important; transition-duration:.01ms !important; }
+}

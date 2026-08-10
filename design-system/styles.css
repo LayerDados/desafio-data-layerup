@@ -1,0 +1,202 @@
+/* =========================================================================
+   Layer Up — Design System
+   =========================================================================
+   Cópia fiel de `report_layer.ds`. NÃO EDITE ESTE ARQUIVO.
+
+   Identidade: fundo escuro quase-preto + gradiente magenta → roxo → azul
+   electron. É um idioma de classes CSS, não uma biblioteca compilada.
+   ========================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Poppins:wght@300;400;500;600&display=swap');
+
+:root{
+  --bg: #05070e;
+  --bg-2: #080c18;
+  --purple: #7900e5;
+  --pink: #ef107e;
+  --blue: #1671ff;
+  --amber: #f9c214;
+  --indigo: var(--purple);
+  --cyan: var(--blue);
+  --yellow: var(--blue);
+  --grad: linear-gradient(90deg, var(--pink), var(--purple), var(--blue));
+  --white: #ffffff;
+  --gray: #888888;
+  --gray-light: #cccccc;
+  --green: #00c88a;
+  --line: rgba(122,162,255,0.14);
+}
+
+*{ box-sizing: border-box; }
+html,body{ margin:0; padding:0; background: var(--bg); }
+body{
+  font-family: 'Poppins', sans-serif;
+  color: var(--white);
+}
+h1,h2,h3, .kicker{ font-family: 'Montserrat', sans-serif; }
+
+.lu-slide{
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: max(6vw, 108px) 8vw max(6vw, 76px);
+  position: relative;
+  background: radial-gradient(120% 120% at 15% -10%, rgba(239,16,126,0.16), transparent 55%),
+              radial-gradient(120% 120% at 100% 110%, rgba(22,113,255,0.16), transparent 55%),
+              radial-gradient(90% 90% at 62% 120%, rgba(121,0,229,0.14), transparent 60%),
+              var(--bg-2);
+  border-bottom: 1px solid var(--line);
+}
+
+.lu-kicker{
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: clamp(11px, 1vw, 14px);
+  color: var(--gray-light);
+  margin-bottom: 18px;
+}
+.lu-kicker--grad{
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lu-title{
+  font-weight: 800;
+  font-size: clamp(34px, 5.4vw, 72px);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  margin: 0 0 20px 0;
+  max-width: 18ch;
+}
+.lu-title .lu-grad{
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lu-lede{
+  font-size: clamp(15px, 1.3vw, 20px);
+  color: var(--gray-light);
+  max-width: 60ch;
+  line-height: 1.55;
+  font-weight: 300;
+}
+
+.lu-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+  margin-top: 36px;
+}
+
+.lu-card{
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 26px 24px;
+  position: relative;
+  overflow: hidden;
+}
+.lu-card::before{
+  content:"";
+  position:absolute; top:0; left:0; width:4px; height:100%;
+  background: var(--grad);
+}
+.lu-card .lu-num{
+  font-family:'Montserrat',sans-serif;
+  font-weight:800;
+  font-size: 26px;
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 10px;
+  display:block;
+}
+.lu-card h3{
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+}
+.lu-card p{
+  font-size: 13.5px;
+  color: var(--gray);
+  line-height: 1.5;
+  margin: 0;
+  font-weight: 300;
+}
+
+.lu-status-pill{
+  display:inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: 100px;
+  margin-bottom: 12px;
+}
+.lu-status-pill.ok{ background: rgba(0,200,138,0.15); color:#3ee3ad; border:1px solid rgba(0,200,138,0.4); }
+.lu-status-pill.progress{ background: rgba(249,194,20,0.12); color: var(--amber); border:1px solid rgba(249,194,20,0.4); }
+.lu-status-pill.blocked{ background: rgba(255,77,109,0.12); color:#ff7d95; border:1px solid rgba(255,77,109,0.4); }
+
+ul.lu-plain{
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+ul.lu-plain li{
+  position: relative;
+  padding-left: 22px;
+  margin-bottom: 12px;
+  font-size: 14.5px;
+  color: var(--gray-light);
+  line-height: 1.5;
+  font-weight: 300;
+}
+ul.lu-plain li::before{
+  content:"";
+  position:absolute; left:0; top:7px;
+  width:8px; height:8px; border-radius:2px;
+  background: var(--grad);
+}
+
+.lu-logo{ height: 26px; width: auto; }
+.lu-logo-corner{
+  position:absolute; top: 34px; left: 8vw;
+  display:flex; align-items:center; gap:10px;
+}
+.lu-brand-name{
+  font-family:'Montserrat',sans-serif;
+  font-weight:700;
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  color: var(--gray-light);
+}
+
+.lu-footer{
+  position:absolute; bottom: 28px; left: 8vw; right: 8vw;
+  display:flex; justify-content:space-between; align-items:center;
+  font-size: 11px; color: var(--gray);
+  font-family:'Montserrat',sans-serif;
+  letter-spacing: 0.05em;
+}
+.lu-slide-index{ font-variant-numeric: tabular-nums; }
+
+.lu-cover{ justify-content: center; align-items: flex-start; }
+.lu-cover .lu-logo-big{ width: min(360px, 42vw); margin-bottom: 42px; }
+
+.lu-divider{ height:1px; width: 64px; background: var(--grad); margin: 26px 0; }
+
+.lu-two-col{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items:start;
+}
+@media (max-width: 800px){ .lu-two-col{ grid-template-columns: 1fr; gap: 24px; } }
