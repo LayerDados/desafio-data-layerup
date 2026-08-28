@@ -1,81 +1,69 @@
-'use client';
+import Image from "next/image";
+import styles from "./page.module.css";
 
-import { useState, useEffect } from 'react';
-
-interface Lead {
-  lead_id: string | null;
-  email_open: string;
-  email_click: string;
-  form_submit: string;
-  score: string;
-}
-
-export default function LeadsPage() {
-  const [leads, setLeads] = useState<Lead[]>([]);
-  const [campaign, setCampaign] = useState('');
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    fetchLeads();
-  }, [campaign]);
-
-  async function fetchLeads() {
-    setLoading(true);
-    try {
-      const url = campaign ? `/api/leads?campaign=${campaign}` : '/api/leads';
-      const res = await fetch(url);
-      const data = await res.json();
-      setLeads(data);
-    } catch (error) {
-      console.error('Erro ao buscar leads:', error);
-    } finally {
-      setLoading(false);
-    }
-  }
-
+export default function Home() {
   return (
-    <main className="container" style={{ padding: '2rem' }}>
-      <h1>Ranking de Leads — Layer Up</h1>
-      <p>Leads ordenados por engajamento para priorização do time comercial.</p>
-
-      <div className="form-group" style={{ margin: '1.5rem 0', maxWidth: '300px' }}>
-        <label htmlFor="campaign">Filtrar por Campanha</label>
-        <input 
-          id="campaign"
-          type="text" 
-          placeholder="Ex: summer_sale"
-          value={campaign}
-          onChange={(e) => setCampaign(e.target.value)}
-          className="input-field"
+    <div className={styles.page}>
+      <main className={styles.main}>
+        <Image
+          className={styles.logo}
+          src="/next.svg"
+          alt="Next.js logo"
+          width={100}
+          height={20}
+          priority
         />
-      </div>
-
-      {loading ? (
-        <p>Carregando dados...</p>
-      ) : (
-        <table className="data-table">
-          <thead>
-            <tr>
-              <th>Lead ID</th>
-              <th>Aberturas</th>
-              <th>Cliques</th>
-              <th>Formulários</th>
-              <th>Score</th>
-            </tr>
-          </thead>
-          <tbody>
-            {leads.map((lead, index) => (
-              <tr key={index}>
-                <td>{lead.lead_id || 'N/A'}</td>
-                <td>{lead.email_open}</td>
-                <td>{lead.email_click}</td>
-                <td>{lead.form_submit}</td>
-                <td><strong>{lead.score}</strong></td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      )}
-    </main>
+        <div className={styles.intro}>
+          <h1>
+            To get started, edit the{" "}
+            <code className={styles.code}>page.tsx</code> file.
+          </h1>
+          <p>
+            Looking for a starting point or more instructions? Head over to{" "}
+            <a
+              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Templates
+            </a>{" "}
+            or the{" "}
+            <a
+              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Learning
+            </a>{" "}
+            center.
+          </p>
+        </div>
+        <div className={styles.ctas}>
+          <a
+            className={styles.primary}
+            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Image
+              className={styles.logo}
+              src="/vercel.svg"
+              alt="Vercel logomark"
+              width={16}
+              height={14}
+            />
+            Deploy Now
+          </a>
+          <a
+            className={styles.secondary}
+            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Documentation
+          </a>
+        </div>
+      </main>
+    </div>
   );
 }

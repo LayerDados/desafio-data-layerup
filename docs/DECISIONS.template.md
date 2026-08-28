@@ -40,15 +40,3 @@
 **Justificativa:** apesar da filtragem via Python ser uma solução mais robusta, ela também é mais lenta. E como essa consulta não exige uma solução tão robusta, optei pelo SQL. A solução ideal é aquela que equilibra velocidade e resultado, nesse caso, a solução com SQL.
 
 **Trade-off aceito:** o SQL é a solução mais rápida para esse caso. Mas uma solução em Python permitiria algumas automações, que no momento não se mostram necessárias.
-
-## D-003 — <título curto e afirmativo>
-
-**Contexto:**
-
-**Opções consideradas:**
-
-**Decisão:**
-
-**Justificativa:**
-
-**Trade-off aceito:**
