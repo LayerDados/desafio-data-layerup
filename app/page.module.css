@@ -1,150 +1,213 @@
-.page {
-  --background: #fafafa;
-  --foreground: #fff;
+"use client";
 
-  --text-primary: #000;
-  --text-secondary: #666;
+import { useEffect, useState } from "react";
 
-  --button-primary-hover: #383838;
-  --button-secondary-hover: #f2f2f2;
-  --button-secondary-border: #ebebeb;
+type Lead = {
+  user_id: string;
+  score: number;
+  campaigns?: string[];
+};
 
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-geist-sans);
-  background-color: var(--background);
-}
+export default function Home() {
+  const [leads, setLeads] = useState<Lead[]>([]);
+  const [selectedCampaign, setSelectedCampaign] =
+    useState("Todas as campanhas");
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-.main {
-  display: flex;
-  flex: 1;
-  width: 100%;
-  max-width: 800px;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: space-between;
-  background-color: var(--foreground);
-  padding: 120px 60px;
-}
+  useEffect(() => {
+    async function fetchLeads() {
+      try {
+        const response = await fetch("/api/leads");
 
-.intro {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  gap: 24px;
-}
+        if (!response.ok) {
+          throw new Error("Erro ao buscar os leads");
+        }
 
-.intro h1 {
-  max-width: 320px;
-  font-size: 40px;
-  font-weight: 600;
-  line-height: 48px;
-  letter-spacing: -2.4px;
-  text-wrap: balance;
-  color: var(--text-primary);
-}
+        const data = await response.json();
+        setLeads(data.leads ?? data);
+      } catch {
+        setError("Não foi possível carregar os leads.");
+      } finally {
+        setLoading(false);
+      }
+    }
 
-.intro p {
-  max-width: 440px;
-  font-size: 18px;
-  line-height: 32px;
-  text-wrap: balance;
-  color: var(--text-secondary);
-}
+    fetchLeads();
+  }, []);
 
-.intro a {
-  font-weight: 500;
-  color: var(--text-primary);
-}
+  const campaigns = Array.from(
+    new Set(leads.flatMap((lead) => lead.campaigns ?? []))
+  );
 
-.ctas {
-  display: flex;
-  flex-direction: row;
-  width: 100%;
-  max-width: 440px;
-  gap: 16px;
-  font-size: 14px;
-}
+  const filteredLeads =
+    selectedCampaign === "Todas as campanhas"
+      ? leads
+      : leads.filter((lead) =>
+          lead.campaigns?.includes(selectedCampaign)
+        );
 
-.ctas a {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 40px;
-  padding: 0 16px;
-  border-radius: 128px;
-  border: 1px solid transparent;
-  transition: 0.2s;
-  cursor: pointer;
-  width: fit-content;
-  font-weight: 500;
-}
+  return (
+    <main className="lu-app">
+      <header className="lu-app__head">
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "1fr auto",
+            alignItems: "end",
+            gap: "40px",
+            width: "100%",
+          }}
+        >
+          <div>
+            <div className="lu-kicker lu-kicker--grad">
+              LAYER UP • DATA CHALLENGE
+            </div>
 
-a.primary {
-  background: var(--text-primary);
-  color: var(--background);
-  gap: 8px;
-}
+            <h1 className="lu-app__title">
+              Ranking de <span className="lu-grad">Leads</span>
+            </h1>
 
-a.secondary {
-  border-color: var(--button-secondary-border);
-}
+            <p className="lu-lede">
+              Leads classificados de acordo com o score de engajamento.
+            </p>
+          </div>
 
-/* Enable hover only on non-touch devices */
-@media (hover: hover) and (pointer: fine) {
-  a.primary:hover {
-    background: var(--button-primary-hover);
-    border-color: transparent;
-  }
+          <div
+            style={{
+              textAlign: "right",
+              minWidth: "140px",
+              justifySelf: "end",
+            }}
+          >
+            <div className="lu-kicker">TOTAL</div>
 
-  a.secondary:hover {
-    background: var(--button-secondary-hover);
-    border-color: transparent;
-  }
-}
+            <div
+              className="lu-app__title"
+              style={{ marginBottom: "0" }}
+            >
+              {filteredLeads.length}
+            </div>
 
-@media (max-width: 600px) {
-  .main {
-    padding: 48px 24px;
-  }
+            <div
+              className="lu-lede"
+              style={{
+                fontSize: "13px",
+                marginLeft: "auto",
+              }}
+            >
+              leads
+            </div>
+          </div>
+        </div>
+      </header>
 
-  .intro {
-    gap: 16px;
-  }
+      {!loading && !error && (
+        <div className="lu-toolbar">
+          <label className="lu-field">
+            <span className="lu-label">Campanha</span>
 
-  .intro h1 {
-    font-size: 32px;
-    line-height: 40px;
-    letter-spacing: -1.92px;
-  }
-}
+            <select
+              className="lu-select"
+              value={selectedCampaign}
+              onChange={(event) =>
+                setSelectedCampaign(event.target.value)
+              }
+            >
+              <option value="Todas as campanhas">
+                Todas as campanhas
+              </option>
 
-@media (prefers-color-scheme: dark) {
-  .logo {
-    filter: invert();
-  }
+              {campaigns.map((campaign) => (
+                <option key={campaign} value={campaign}>
+                  {campaign}
+                </option>
+              ))}
+            </select>
+          </label>
 
-  .page {
-    --background: #000;
-    --foreground: #000;
+          <button
+            className="lu-btn lu-btn--ghost"
+            onClick={() =>
+              setSelectedCampaign("Todas as campanhas")
+            }
+          >
+            Limpar filtro
+          </button>
+        </div>
+      )}
 
-    --text-primary: #ededed;
-    --text-secondary: #999;
+      {loading && (
+        <div className="lu-empty">
+          Carregando leads...
+        </div>
+      )}
 
-    --button-primary-hover: #ccc;
-    --button-secondary-hover: #1a1a1a;
-    --button-secondary-border: #1a1a1a;
-  }
-}
+      {error && (
+        <div className="lu-empty">
+          {error}
+        </div>
+      )}
 
-.code {
-  font-family: var(--font-geist-mono);
-  font-size: 0.9em;
-  background: color-mix(in srgb, currentColor 8%, transparent);
-  padding: 0.1em 0.4em;
-  border-radius: 6px;
+      {!loading && !error && filteredLeads.length === 0 && (
+        <div className="lu-empty">
+          Nenhum lead encontrado para esta campanha.
+        </div>
+      )}
+
+      {!loading && !error && filteredLeads.length > 0 && (
+        <div className="lu-table-wrap">
+          <table className="lu-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Lead</th>
+                <th>Campanhas</th>
+                <th className="lu-cell-num">Score</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {filteredLeads.map((lead, index) => (
+                <tr key={lead.user_id}>
+                  <td>{index + 1}</td>
+
+                  <td>{lead.user_id}</td>
+
+                  <td>
+                    {lead.campaigns &&
+                    lead.campaigns.length > 0 ? (
+                      <div
+                        style={{
+                          display: "flex",
+                          flexWrap: "wrap",
+                          gap: "6px",
+                        }}
+                      >
+                        {lead.campaigns.map((campaign) => (
+                          <span
+                            key={campaign}
+                            className="lu-status-pill progress"
+                            style={{ marginBottom: 0 }}
+                          >
+                            {campaign}
+                          </span>
+                        ))}
+                      </div>
+                    ) : (
+                      "—"
+                    )}
+                  </td>
+
+                  <td className="lu-cell-num lu-cell-num--lead">
+                    {lead.score}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </main>
+  );
 }
