@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+python3#!/usr/bin/env python3
 """
 Gerador do dataset bruto do desafio.
 

@@ -29,6 +29,18 @@
 
 **Trade-off aceito:** ingestões manuais podem ser utilizadas em situações onde lidamos com muitos dados sigilosos, sensíveis e ou que precisam de muitas validações de humanos, para evitar erros e vazamentos. Para esse nosso contexto, a solução mais rápida foi a da automação, por não estarmos lidando com dados sensíveis ou sigilosos.
 
+## D-003 — Criação da consulta SQL para filtrar os leads
+
+**Contexto:** após termos os dados tratados, chegamos a etapa da filtragem desses dados, de acordo com os leads indo do maior para o menor, para que o time comercial foque nos leads com maior potencial de sucesso primeiro.
+
+**Opções consideradas:** Filtragem via SQ e também seria possível criar um script em Python para esse filtro.
+
+**Decisão:** foi escolhido a filtragem via SQL.
+
+**Justificativa:** apesar da filtragem via Python ser uma solução mais robusta, ela também é mais lenta. E como essa consulta não exige uma solução tão robusta, optei pelo SQL. A solução ideal é aquela que equilibra velocidade e resultado, nesse caso, a solução com SQL.
+
+**Trade-off aceito:** o SQL é a solução mais rápida para esse caso. Mas uma solução em Python permitiria algumas automações, que no momento não se mostram necessárias.
+
 ## D-003 — <título curto e afirmativo>
 
 **Contexto:**
