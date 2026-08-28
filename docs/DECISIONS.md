@@ -70,14 +70,28 @@
 
 ---
 
-## D-006 — Não utilizar page_view no score
+## D-006 — Corrigir mojibake somente na camada de exposição
 
-**Contexto:** A fórmula de score especificada pelo desafio considera somente `email_open`, `email_click` e `form_submit`.
+**Contexto:** Foram identificados cinco nomes de campanhas com caracteres acentuados corrompidos no dataset de origem, como `aÃ§Ã£o`.
 
-**Opções consideradas:** Incluir `page_view` no cálculo ou seguir estritamente a fórmula fornecida.
+**Opções consideradas:** Corrigir os valores diretamente na RAW/STAGING ou preservar os valores originais e corrigir somente sua apresentação.
 
-**Decisão:** Seguir a fórmula especificada e não atribuir pontos a `page_view`.
+**Decisão:** Manter os valores originais nas camadas RAW/STAGING e aplicar uma correção exclusivamente visual na camada de exposição.
 
-**Justificativa:** A especificação é o contrato do desafio e determina explicitamente que `page_view` não entra no cálculo.
+**Justificativa:** A preservação do valor original garante rastreabilidade e evita alteração silenciosa da fonte. A camada de exposição pode apresentar os nomes de forma legível sem modificar o dado armazenado.
 
-**Trade-off aceito:** Comportamentos de navegação não contribuem para a priorização comercial, mesmo que possam representar algum nível de interesse em outros contextos.
+**Trade-off aceito:** A camada de exposição possui uma transformação adicional de apresentação e os valores exibidos podem ser diferentes dos valores brutos, mas a origem permanece integralmente preservada.
+
+---
+
+## D-007 — Filtrar leads por campanha na exposição
+
+**Contexto:** O desafio exige que a tela de leads apresente pelo menos um filtro funcional.
+
+**Opções consideradas:** Implementar o filtro no banco/API ou realizar o filtro dos leads já carregados no frontend.
+
+**Decisão:** Implementar o filtro por campanha no frontend, utilizando as campanhas retornadas pela API.
+
+**Justificativa:** A quantidade de dados retornada pela API permite realizar o filtro na camada de exposição sem introduzir complexidade adicional no backend. O filtro utiliza os valores originais das campanhas para manter a correspondência com os dados retornados pela API.
+
+**Trade-off aceito:** O frontend recebe os leads antes da filtragem, aumentando o volume transferido em comparação com um filtro realizado no banco, mas simplifica a implementação para o escopo atual do desafio.
