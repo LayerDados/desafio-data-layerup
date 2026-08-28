@@ -17,7 +17,19 @@
 
 ---
 
-## D-002 — <título curto e afirmativo>
+## D-002 — Criação do script de ingestão de dados
+
+**Contexto:** foi criado um script de ingestão de daos em Python, para automação dessa etapa do pipeline.
+
+**Opções consideradas:** seria possível fazer ingestão manual desses dados, mas devido ao grande volume, se tornaria inviável.
+
+**Decisão:** optei pela automação via script em Python pela simplicidade de manutenção e bibliotecas desenvlolvidas especialmente para manipulação de dados.
+
+**Justificativa:** a criação do script em pPython foi feito pela afinidade da linguagem para automações de dados, o que envolve facilidade de uso e bibliotecas desenvolvidas e mantidas para tais fins. E a criação de um script em sí é para segregação de funções, onde em db/init temos as camadas de dados no banco, e aqui em scripts temos os scripts que manipulam esses dados, facilitando eventuais manutenções e melhorias.
+
+**Trade-off aceito:** ingestões manuais podem ser utilizadas em situações onde lidamos com muitos dados sigilosos, sensíveis e ou que precisam de muitas validações de humanos, para evitar erros e vazamentos. Para esse nosso contexto, a solução mais rápida foi a da automação, por não estarmos lidando com dados sensíveis ou sigilosos.
+
+## D-003 — <título curto e afirmativo>
 
 **Contexto:**
 
